@@ -48,14 +48,11 @@ type Props = {
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
-/** Quantos itens cabem numa célula do mês antes do "+ N mais". */
-const MAX_NO_DIA = 3;
-
 /** Operado: riscado (já está feito); cancelado: esbatido, para não se confundirem. */
 const estiloDoEstado = (estado: number | null) => (estado === 5 ? 'line-through decoration-2 opacity-70' : estado === 4 ? 'opacity-50 italic' : '');
 
 export default function Agenda({
-    dias,
+    dias: diasTodos,
     vista,
     mes,
     semana,
@@ -70,6 +67,8 @@ export default function Agenda({
     ambulatoriosPorValidar,
     motivosCancelamento,
 }: Props) {
+    const [filtro, setFiltro] = useState<'todas' | 'programada' | 'ambulatorio'>('todas');
+    const dias = filtro === 'todas' ? diasTodos : diasTodos.map((d) => ({ ...d, agendamentos: d.agendamentos.filter((a) => a.categoria === filtro) }));
     const { permissoes, administrador } = usePage<PropsPartilhadas>().props.clinico;
     const ir = (parametros: Record<string, string | boolean>) => router.get('/agendamento', parametros, { preserveScroll: true });
     // O que se está a arrastar: um agendamento (mover) ou um doente da lista de espera (agendar).
@@ -219,6 +218,24 @@ export default function Agenda({
                         ))}
                     </select>
                 </div>
+                <div className="inline-flex overflow-hidden rounded-md border border-slate-300" aria-label="Mostrar">
+                    {(
+                        [
+                            ['todas', 'Tudo'],
+                            ['programada', 'Só programadas'],
+                            ['ambulatorio', 'Só ambulatório'],
+                        ] as const
+                    ).map(([v, r]) => (
+                        <button
+                            key={v}
+                            type="button"
+                            onClick={() => setFiltro(v)}
+                            className={`px-3 py-1.5 text-sm ${filtro === v ? 'bg-[#a3213e] text-white' : 'bg-white hover:bg-slate-50'}`}
+                        >
+                            {r}
+                        </button>
+                    ))}
+                </div>
                 <label className="ml-auto flex items-center gap-2 text-sm">
                     <input type="checkbox" checked={cancelados} onChange={(e) => ir({ vista, semana: referencia, cancelados: e.target.checked })} />
                     Mostrar cancelados
@@ -281,7 +298,7 @@ export default function Agenda({
                                                 </Link>
                                             )}
                                             <ul className="clear-both space-y-1">
-                                                {dia.agendamentos.slice(0, MAX_NO_DIA).map((a) => (
+                                                {dia.agendamentos.map((a) => (
                                                     <li key={a.id}>
                                                         <Link
                                                             draggable={podeMover && (administrador || a.estado !== 5)}
@@ -295,7 +312,7 @@ export default function Agenda({
                                                                 setSobre(null);
                                                             }}
                                                             href={permissoes.includes('show agendamento') ? `/agendamento/${a.id}` : '#'}
-                                                            title={`${CATEGORIAS[a.categoria].rotulo}${a.estado === 4 ? ' (cancelado)' : a.estado === 5 ? ' (operado)' : ''} · ${a.utente.nome ?? 'Utente sem ficha'} · Processo ${a.utente.numero_processo ?? '—'} — ${a.intervencoes.join(', ')}`}
+                                                            title={`${CATEGORIAS[a.categoria].rotulo}${a.estado === 4 ? ' (cancelado)' : a.estado === 5 ? ' (operado)' : ''} · ${a.responsavel ? `Cirurgião ${a.responsavel} · ` : ''}${a.utente.nome ?? 'Utente sem ficha'} · Processo ${a.utente.numero_processo ?? '—'} — ${a.intervencoes.join(', ')}`}
                                                             className={`block rounded px-1.5 py-0.5 text-xs leading-tight ${CATEGORIAS[a.categoria].chip} ${estiloDoEstado(a.estado)}`}
                                                         >
                                                             <span className="block truncate font-medium">
@@ -303,7 +320,7 @@ export default function Agenda({
                                                                 {nomeCurto(a.utente.nome)}
                                                             </span>
                                                             <span className="block truncate opacity-80">
-                                                                {[a.hora, a.sala ? `S${a.sala}` : null, a.utente.numero_processo ?? 'Sem processo']
+                                                                {[a.hora, a.sala ? `S${a.sala}` : null, a.responsavel, a.utente.numero_processo ?? 'Sem processo']
                                                                     .filter(Boolean)
                                                                     .join(' · ')}
                                                             </span>
@@ -313,17 +330,6 @@ export default function Agenda({
                                                         </Link>
                                                     </li>
                                                 ))}
-                                                {dia.agendamentos.length > MAX_NO_DIA && (
-                                                    <li>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => ir({ vista: 'semana', semana: dia.data, cancelados })}
-                                                            className="px-1.5 text-xs text-[#7d1830] hover:underline"
-                                                        >
-                                                            + {dia.agendamentos.length - MAX_NO_DIA} mais
-                                                        </button>
-                                                    </li>
-                                                )}
                                             </ul>
                                         </div>
                                     );

@@ -136,11 +136,31 @@ class AgendamentoController extends Controller
     private function ordenarPorDiaSalaEHora($consulta): void
     {
         $consulta->orderByRaw('date(start)')
+            ->orderByRaw('ordem is null')
+            ->orderBy('ordem')
             ->orderBy('sala_de_agendamento_id')
             ->orderByRaw('hora is null')
             ->orderBy('hora')
             ->orderBy('periodo_de_agendamento_id')
             ->orderBy('id');
+    }
+
+    /** Guarda a ordem escolhida à mão para os agendamentos de um dia (arrastar linhas no mapa). */
+    public function reordenar(Request $request): RedirectResponse
+    {
+        $dados = $request->validate([
+            'data' => ['required', 'date_format:Y-m-d'],
+            'ids' => ['required', 'array', 'max:200'],
+            'ids.*' => ['integer'],
+        ]);
+
+        DB::transaction(function () use ($dados) {
+            foreach (array_values($dados['ids']) as $n => $id) {
+                Agendamento::whereKey($id)->whereDate('start', $dados['data'])->update(['ordem' => $n + 1]);
+            }
+        });
+
+        return back();
     }
 
     /** Mapa operatório do dia ou da semana, em formato próprio para imprimir. */
@@ -524,7 +544,7 @@ class AgendamentoController extends Controller
             return back()->withErrors(['conflito' => $aviso]);
         }
 
-        $agendamento->update(['start' => $dados['data'].' 00:00:00', 'end' => $dados['data'].' 00:00:00']);
+        $agendamento->update(['start' => $dados['data'].' 00:00:00', 'end' => $dados['data'].' 00:00:00', 'ordem' => null]);
 
         return back()->with('sucesso', 'Agendamento movido para '.Carbon::parse($dados['data'])->format('d/m/Y').'.'.$this->jaOperado($agendamento->espera->utente_id));
     }

@@ -1,6 +1,8 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 import { NOMES_DIA, notaDeSangue } from '../../clinico/agendamento';
 import { formatarData, nomeCurto } from '../../clinico/formato';
+import type { PropsPartilhadas } from '../../clinico/tipos';
 import { NumeroProcesso } from '../../components/clinico/numero-processo';
 
 type Item = {
@@ -42,6 +44,16 @@ const abreviar = (texto: string | null) => (texto ? (ABREVIATURAS[texto.trim().t
 
 /** Mapa operatório sem menus nem cores de fundo, pensado para imprimir (ou guardar em PDF pelo diálogo de impressão). */
 export default function Mapa({ dias, vista, inicio, anterior, seguinte, geradoEm }: Props) {
+    const { permissoes } = usePage<PropsPartilhadas>().props.clinico;
+    const podeOrdenar = permissoes.includes('update agendamento');
+    const [arrastado, setArrastado] = useState<{ data: string; id: number } | null>(null);
+    /** Põe a linha arrastada na posição da linha onde se largou e guarda a nova ordem do dia. */
+    const largar = (data: string, ids: number[], destino: number) => {
+        if (!arrastado || arrastado.data !== data || arrastado.id === destino) return;
+        const nova = ids.filter((i) => i !== arrastado.id);
+        nova.splice(nova.indexOf(destino) + (ids.indexOf(arrastado.id) < ids.indexOf(destino) ? 1 : 0), 0, arrastado.id);
+        router.post('/agendamento/reordenar', { data, ids: nova }, { preserveScroll: true });
+    };
     const total = dias.reduce((soma, d) => soma + d.agendamentos.length, 0);
     const ligacao = 'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50';
     const titulo = vista === 'dia' ? `Mapa operatório · ${formatarData(inicio)}` : `Mapa operatório · semana de ${formatarData(inicio)}`;
@@ -88,6 +100,7 @@ export default function Mapa({ dias, vista, inicio, anterior, seguinte, geradoEm
                     <h1 className="text-xl font-semibold">{titulo}</h1>
                     <p className="text-sm text-slate-600">
                         {total} {total === 1 ? 'cirurgia' : 'cirurgias'} · cancelamentos não incluídos
+                        {podeOrdenar && <span className="print:hidden"> · arraste as linhas para mudar a ordem</span>}
                     </p>
                 </div>
             </header>
@@ -115,8 +128,20 @@ export default function Mapa({ dias, vista, inicio, anterior, seguinte, geradoEm
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {dia.agendamentos.map((a) => (
-                                        <tr key={a.id} className="border-b border-slate-200 align-top">
+                                    {dia.agendamentos.map((a, _n, todos) => (
+                                        <tr
+                                            key={a.id}
+                                            draggable={podeOrdenar}
+                                            onDragStart={() => setArrastado({ data: dia.data, id: a.id })}
+                                            onDragEnd={() => setArrastado(null)}
+                                            onDragOver={(e) => arrastado?.data === dia.data && e.preventDefault()}
+                                            onDrop={(e) => {
+                                                e.preventDefault();
+                                                largar(dia.data, todos.map((t) => t.id), a.id);
+                                                setArrastado(null);
+                                            }}
+                                            className={`border-b border-slate-200 align-top ${podeOrdenar ? 'cursor-grab print:cursor-auto' : ''} ${arrastado?.id === a.id ? 'opacity-40' : ''}`}
+                                        >
                                             <td className="py-1.5 pr-2 whitespace-nowrap">
                                                 {[a.sala ? `Sala ${a.sala}` : null, a.hora].filter(Boolean).join(' · ') || '—'}
                                             </td>

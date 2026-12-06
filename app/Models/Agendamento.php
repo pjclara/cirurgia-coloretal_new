@@ -39,6 +39,7 @@ class Agendamento extends Model
         'reserva_sangue',
         'motivo_cancelar_agendamento',
         'comentarios',
+        'ordem',
     ];
 
     /** Motivos de cancelamento (motivo_cancelar_agendamento). O 6 existe só em registos antigos, sem descrição conhecida. */
