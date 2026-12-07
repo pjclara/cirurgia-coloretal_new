@@ -36,8 +36,18 @@ export function ModalDia({
     podeOrdenar: boolean;
     aoFechar: () => void;
 }) {
-    const mudarSala = (id: number, salaId: number) => router.patch(`/agendamento/${id}/sala`, { sala_id: salaId }, { preserveScroll: true, preserveState: true });
     const [arrastado, setArrastado] = useState<number | null>(null);
+    /** Pedidos em curso: enquanto houver algum, o modal mostra «A atualizar…» e fica bloqueado. */
+    const [pendentes, setPendentes] = useState(0);
+    const aAtualizar = pendentes > 0;
+    const pedir = (metodo: 'patch' | 'post', url: string, dados: Record<string, unknown>) =>
+        router[metodo](url, dados as never, {
+            preserveScroll: true,
+            preserveState: true,
+            onStart: () => setPendentes((n) => n + 1),
+            onFinish: () => setPendentes((n) => n - 1),
+        });
+    const mudarSala = (id: number, salaId: number) => pedir('patch', `/agendamento/${id}/sala`, { sala_id: salaId });
     const d = new Date(data + 'T00:00:00');
 
     // A ordem do dia vem do servidor; as salas aparecem pela ordem em que surgem.
@@ -47,7 +57,7 @@ export function ModalDia({
     const guardar = (sala: string, novaOrdem: ItemDoDia[]) => {
         const fila = [...novaOrdem];
         const ids = itens.map((a) => ((a.sala ?? '') === sala ? fila.shift()!.id : a.id));
-        router.post('/agendamento/reordenar', { data, ids }, { preserveScroll: true, preserveState: true });
+        pedir('post', '/agendamento/reordenar', { data, ids });
     };
     const largar = (sala: string, doentes: ItemDoDia[], destino: number) => {
         if (arrastado === null || arrastado === destino) return;
@@ -68,10 +78,16 @@ export function ModalDia({
                     <DialogDescription>
                         {itens.length} {itens.length === 1 ? 'doente' : 'doentes'}
                         {podeOrdenar && ' · arraste as linhas para mudar a ordem dentro de cada sala'}
+                        {aAtualizar && (
+                            <span role="status" className="ml-2 inline-flex items-center gap-1.5 font-medium text-[#a3213e]">
+                                <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+                                A atualizar…
+                            </span>
+                        )}
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
+                <div aria-busy={aAtualizar} className={`min-h-0 flex-1 space-y-4 overflow-y-auto pr-1 transition-opacity ${aAtualizar ? 'pointer-events-none opacity-60' : ''}`}>
                     {itens.length === 0 && <p className="text-sm text-slate-500">Sem cirurgias agendadas neste dia.</p>}
                     {salas.map(([sala, doentes]) => (
                         <section key={sala}>
@@ -110,7 +126,7 @@ export function ModalDia({
                                                 draggable={false}
                                                 onBlur={(e) =>
                                                     e.target.value !== (a.hora ?? '') &&
-                                                    router.patch(`/agendamento/${a.id}/hora`, { hora: e.target.value || null }, { preserveScroll: true, preserveState: true })
+                                                    pedir('patch', `/agendamento/${a.id}/hora`, { hora: e.target.value || null })
                                                 }
                                                 className="w-24 shrink-0 rounded border border-slate-300 px-1 py-0.5 text-xs tabular-nums"
                                             />
