@@ -92,6 +92,7 @@ class AgendamentoController extends Controller
                 ? $this->ambulatoriosPorValidar()->limit(300)->get()->map(fn (Agendamento $a) => $this->resumo($a))->values()
                 : [],
             'motivosCancelamento' => $this->motivosDeCancelamento(null),
+            'salas' => Dominios::tabelaLista('sala_de_agendamentos'),
             'modalUtente' => $modalUtente,
             'modal' => $modal ? $modal + ['fechar_url' => '/agendamento?semana='.$mesBase->format('Y-m-d')] : null,
         ]);
@@ -159,6 +160,24 @@ class AgendamentoController extends Controller
                 Agendamento::whereKey($id)->whereDate('start', $dados['data'])->update(['ordem' => $n + 1]);
             }
         });
+
+        return back();
+    }
+
+    /** Define (ou limpa) só a hora de um agendamento, a partir do modal do dia. */
+    public function atualizarHora(Request $request, Agendamento $agendamento): RedirectResponse
+    {
+        $dados = $request->validate(['hora' => ['nullable', 'date_format:H:i']]);
+        $agendamento->update(['hora' => ! empty($dados['hora']) ? $dados['hora'].':00' : null]);
+
+        return back();
+    }
+
+    /** Muda só a sala de um agendamento, a partir do modal do dia. */
+    public function atualizarSala(Request $request, Agendamento $agendamento): RedirectResponse
+    {
+        $dados = $request->validate(['sala_id' => ['required', 'integer', Rule::exists('sala_de_agendamentos', 'id')]]);
+        $agendamento->update(['sala_de_agendamento_id' => $dados['sala_id']]);
 
         return back();
     }

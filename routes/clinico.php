@@ -154,6 +154,8 @@ Route::prefix('agendamento')->name('agendamento.')->group(function () {
         Route::post('ambulatorio/operados', [AgendamentoController::class, 'validarAmbulatorios'])->name('ambulatorio.operados');
         Route::post('ambulatorio/decisoes', [AgendamentoController::class, 'decidirAmbulatorios'])->name('ambulatorio.decisoes');
         Route::post('reordenar', [AgendamentoController::class, 'reordenar'])->name('reorder');
+        Route::patch('{agendamento}/hora', [AgendamentoController::class, 'atualizarHora'])->whereNumber('agendamento')->name('hour');
+        Route::patch('{agendamento}/sala', [AgendamentoController::class, 'atualizarSala'])->whereNumber('agendamento')->name('room');
         Route::patch('{agendamento}/mover', [AgendamentoController::class, 'moverAgendamento'])->whereNumber('agendamento')->name('move');
         Route::put('{agendamento}', [AgendamentoController::class, 'atualizarAgendamento'])->whereNumber('agendamento')->name('update');
     });

@@ -4,6 +4,7 @@ import { CATEGORIAS, COR_ESTADO, NOMES_DIA, nomeEstado, notaDeSangue, type Categ
 import { formatarData, nomeCurto } from '../../clinico/formato';
 import type { Opcao, PropsPartilhadas } from '../../clinico/tipos';
 import { ModalAgendamento, type Modal } from '../../components/agendamento/modal-agendamento';
+import { ModalDia } from '../../components/agendamento/modal-dia';
 import { ModalValidarAmbulatorios, type AmbulatorioPorValidar } from '../../components/agendamento/modal-validar-ambulatorios';
 import { NovaInscricao } from '../../components/agendamento/nova-inscricao';
 import { PainelEspera, type Espera } from '../../components/agendamento/painel-espera';
@@ -44,6 +45,7 @@ type Props = {
     espera: Espera;
     ambulatoriosPorValidar: AmbulatorioPorValidar[];
     motivosCancelamento: Opcao[];
+    salas: Opcao[];
 };
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -66,6 +68,7 @@ export default function Agenda({
     espera,
     ambulatoriosPorValidar,
     motivosCancelamento,
+    salas,
 }: Props) {
     const [filtro, setFiltro] = useState<'todas' | 'programada' | 'ambulatorio'>('todas');
     const dias = filtro === 'todas' ? diasTodos : diasTodos.map((d) => ({ ...d, agendamentos: d.agendamentos.filter((a) => a.categoria === filtro) }));
@@ -75,6 +78,7 @@ export default function Agenda({
     const [arrastado, setArrastado] = useState<{ tipo: 'agendamento' | 'espera'; id: number } | null>(null);
     const [sobre, setSobre] = useState<string | null>(null);
     const [validarAmbulatorios, setValidarAmbulatorios] = useState(false);
+    const [diaAberto, setDiaAberto] = useState<string | null>(null);
     const podeMover = permissoes.includes('update agendamento');
     const podeCriar = permissoes.includes('create agendamento');
     /** Pode-se largar neste dia? Mover agendamentos vale para qualquer dia; agendar a partir da lista só de hoje em diante. */
@@ -279,15 +283,19 @@ export default function Agenda({
                                         <div
                                             key={dia.data}
                                             {...zona(dia.data)}
+                                            onClick={(e) => !(e.target as HTMLElement).closest('a,button') && setDiaAberto(dia.data)}
                                             className={`group min-h-32 border-r border-b border-slate-100 p-1.5 ${doMes ? 'bg-white' : 'bg-slate-50/70'} ${realce(dia.data)}`}
                                         >
-                                            <span
-                                                className={`mb-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs tabular-nums ${
+                                            <button
+                                                type="button"
+                                                onClick={() => setDiaAberto(dia.data)}
+                                                title="Ver os doentes do dia por sala"
+                                                className={`mb-1 inline-flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-full px-1 text-xs tabular-nums hover:ring-2 hover:ring-[#a3213e]/40 ${
                                                     eHoje ? 'bg-[#a3213e] font-semibold text-white' : doMes ? 'text-slate-800' : 'text-slate-400'
                                                 }`}
                                             >
                                                 {d.getDate()}
-                                            </span>
+                                            </button>
                                             {podeCriar && dia.data >= hoje && (
                                                 <Link
                                                     href={`/agendamento/lista-de-espera?estado=abertas&agendar_em=${dia.data}`}
@@ -352,8 +360,10 @@ export default function Agenda({
                                         <header
                                             className={`flex items-baseline gap-3 border-b px-4 py-2 ${eHoje ? 'border-[#a3213e]/40 bg-[#a3213e]/5' : 'border-slate-200 bg-slate-50'}`}
                                         >
-                                            <h2 className="text-sm font-semibold">{NOMES_DIA[d.getDay()]}</h2>
-                                            <span className="text-sm text-slate-600 tabular-nums">{formatarData(dia.data)}</span>
+                                            <button type="button" onClick={() => setDiaAberto(dia.data)} title="Ver os doentes do dia por sala" className="flex items-baseline gap-3 hover:underline">
+                                                <h2 className="text-sm font-semibold">{NOMES_DIA[d.getDay()]}</h2>
+                                                <span className="text-sm text-slate-600 tabular-nums">{formatarData(dia.data)}</span>
+                                            </button>
                                             {eHoje && <span className="rounded bg-[#a3213e] px-1.5 py-0.5 text-xs font-medium text-white">Hoje</span>}
                                         </header>
                                         {dia.agendamentos.length === 0 ? (
@@ -423,6 +433,15 @@ export default function Agenda({
                     parametros={{ vista, semana: referencia, cancelados }}
                 />
             </div>
+            {diaAberto && (
+                <ModalDia
+                    data={diaAberto}
+                    itens={dias.find((d) => d.data === diaAberto)?.agendamentos ?? []}
+                    salas={salas}
+                    podeOrdenar={podeMover}
+                    aoFechar={() => setDiaAberto(null)}
+                />
+            )}
             <ModalAgendamento modal={modal} />
             <ModalUtente modal={modalUtente} />
         </ClinicoLayout>
