@@ -61,9 +61,21 @@ export default function ListaDeEspera({ lista, filtros, anos, responsaveis, prio
             subtitulo={dataAlvo ? `Escolha o utente a agendar para ${formatarData(dataAlvo)}` : `${lista.total} inscrições`}
             largura="larga"
             acoes={
-                <BotaoLigacao href="/agendamento" variante="secundario">
-                    Agenda
-                </BotaoLigacao>
+                <>
+                    <a
+                        href={`/agendamento/lista-de-espera/exportar?${new URLSearchParams(
+                            Object.entries({ q: filtros.q, ano: filtros.ano, prioridade: filtros.prioridade, responsavel: filtros.responsavel }).flatMap(
+                                ([k, v]) => (v ? [[k, String(v)]] : []),
+                            ),
+                        )}`}
+                        className="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50"
+                    >
+                        Exportar Excel (proposto/pendente)
+                    </a>
+                    <BotaoLigacao href="/agendamento" variante="secundario">
+                        Agenda
+                    </BotaoLigacao>
+                </>
             }
         >
             {!dataAlvo && <NovaInscricao />}

@@ -9,6 +9,7 @@ use App\Models\Utente;
 use App\Services\SincronizarOperados;
 use App\Support\DiagnosticosCr;
 use App\Support\Dominios;
+use App\Support\EscritorDeFolha;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /** Agendamento cirúrgico: agenda semanal, lista de espera e respetivos registos. */
 class AgendamentoController extends Controller
@@ -221,6 +223,46 @@ class AgendamentoController extends Controller
             'seguinte' => $inicio->copy()->addDays($nDias)->format('Y-m-d'),
             'geradoEm' => now()->format('d/m/Y H:i'),
         ]);
+    }
+
+    /** Exporta para Excel a lista de espera «Proposto» e «Pendente» (com os filtros de prioridade, ano, responsável e pesquisa da lista). */
+    public function exportarLista(Request $request): BinaryFileResponse
+    {
+        $prioridade = (int) $request->query('prioridade');
+        $ano = (int) $request->query('ano');
+        $responsavel = (int) $request->query('responsavel');
+        $q = trim((string) $request->query('q', ''));
+
+        $inscricoes = ListaDeEspera::query()
+            ->with(['utente:id,nome,numero_processo,numero_utente', 'intervencoes:id,nome', 'diagnosticos:id,nome', 'responsavel:id,name'])
+            ->whereIn(DB::raw('CAST(estado_lista_espera AS UNSIGNED)'), [ListaDeEspera::ESTADO_PROPOSTO, ListaDeEspera::ESTADO_PENDENTE])
+            ->when($prioridade > 0, fn ($query) => $query->where('prioridade_id', $prioridade))
+            ->when($responsavel > 0, fn ($query) => $query->where('responsavel_id', $responsavel))
+            ->when($ano > 0, fn ($query) => $query->whereYear('data_de_lista', $ano))
+            ->when($q !== '', fn ($query) => $query->whereHas('utente', fn ($u) => $u->pesquisar($q)))
+            ->orderByRaw('CASE prioridade_id WHEN 2 THEN 0 WHEN 3 THEN 1 WHEN 1 THEN 2 ELSE 3 END')
+            ->orderBy('data_de_lista')
+            ->get();
+
+        $linhas = $inscricoes->map(fn (ListaDeEspera $e) => [
+            $e->utente?->numero_processo,
+            $e->utente?->nome,
+            $e->data_de_lista?->format('d/m/Y'),
+            ListaDeEspera::PRIORIDADES[(int) $e->prioridade_id] ?? '',
+            (int) $e->estado_lista_espera === ListaDeEspera::ESTADO_PROPOSTO ? 'Proposto' : 'Pendente',
+            $e->intervencoes->map(fn ($i) => trim($i->nome))->implode('; '),
+            $e->diagnosticos->map(fn ($d) => trim($d->nome))->implode('; '),
+            $e->responsavel?->name,
+            $e->comentarios,
+        ])->all();
+
+        $ficheiro = EscritorDeFolha::xlsx(
+            ['Processo', 'Nome', 'Data de inscrição', 'Prioridade', 'Estado', 'Intervenções', 'Diagnósticos', 'Responsável', 'Comentários'],
+            $linhas,
+            'Lista de espera',
+        );
+
+        return response()->download($ficheiro, 'lista_de_espera_'.now()->format('Ymd').'.xlsx')->deleteFileAfterSend(true);
     }
 
     public function listaDeEspera(Request $request): Response
