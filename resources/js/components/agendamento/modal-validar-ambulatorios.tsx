@@ -51,7 +51,7 @@ export function ModalValidarAmbulatorios({ lista, motivos, aoFechar }: { lista: 
         setAGravar(true);
         router.post(
             '/agendamento/ambulatorio/decisoes',
-            { operados, cancelados },
+            { operados, cancelados, ...(cancelados.length > 0 ? { cancelar_inscricoes: cancelarInscricoes === true } : {}) },
             { preserveScroll: true, onSuccess: aoFechar, onFinish: () => setAGravar(false) },
         );
     };
