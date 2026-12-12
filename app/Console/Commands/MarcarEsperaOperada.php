@@ -20,8 +20,57 @@ use Illuminate\Support\Facades\Storage;
  */
 class MarcarEsperaOperada extends Command
 {
+    /** Inscrições a passar a operadas quando não se indica uma folha: [n.º de processo, data de inscrição]. */
+    private const INSCRICOES = [
+        [14783, '2022-10-12'],
+        [69116, '2025-09-03'],
+        [89705, '2025-10-16'],
+        [92774, '2025-11-26'],
+        [118244, '2021-11-18'],
+        [186035, '2026-04-07'],
+        [229132, '2022-11-30'],
+        [234085, '2024-09-18'],
+        [318394, '2025-07-09'],
+        [368901, '2023-02-28'],
+        [370729, '2026-02-11'],
+        [372590, '2022-06-30'],
+        [1477533, '2022-08-16'],
+        [1586199, '2023-03-31'],
+        [17199, '2023-03-16'],
+        [32654, '2026-02-09'],
+        [110794, '2026-03-02'],
+        [177319, '2026-01-21'],
+        [219455, '2025-10-22'],
+        [243447, '2022-11-04'],
+        [269126, '2025-10-15'],
+        [275187, '2025-07-15'],
+        [307679, '2023-03-07'],
+        [364222, '2024-12-18'],
+        [2130052, '2026-03-16'],
+        [27680, '2026-03-02'],
+        [38700, '2024-12-04'],
+        [148043, '2026-02-23'],
+        [216242, '2025-02-04'],
+        [226447, '2025-03-27'],
+        [243744, '2026-02-23'],
+        [250020, '2025-07-09'],
+        [2095106, '2025-04-16'],
+        [23296, '2022-06-24'],
+        [219740, '2022-12-17'],
+        [282598, '2022-06-24'],
+        [4969, '2022-11-04'],
+        [23447, '2023-01-06'],
+        [354325, '2022-12-17'],
+        [55263, '2023-03-10'],
+        [100283, '2022-09-08'],
+        [162512, '2025-06-26'],
+        [6789, '2021-10-06'],
+        [211764, '2022-12-22'],
+        [276010, '2026-08-27'],
+    ];
+
     protected $signature = 'lista-espera:marcar-operados
-        {ficheiro : Folha (.xlsx ou .csv) com as colunas Processo e Inscrição}
+        {ficheiro? : Folha (.xlsx ou .csv) com as colunas Processo e Inscrição; sem ela usa a lista que vem no script}
         {--aplicar : Grava as alterações (sem isto só mostra o que mudaria)}';
 
     protected $description = 'Passa a «Operado» as inscrições em lista de espera indicadas numa folha (processo + data de inscrição)';
@@ -34,9 +83,16 @@ class MarcarEsperaOperada extends Command
         $jaOperadas = 0;
         $lidas = 0;
 
-        foreach (LeitorDeFolha::linhas((string) $this->argument('ficheiro')) as $linha) {
-            $processo = preg_replace('/\D/', '', (string) ($linha['Processo'] ?? ''));
-            $dia = LeitorDeFolha::data($linha['Inscrição'] ?? null);
+        $pares = $this->argument('ficheiro')
+            ? (function () {
+                foreach (LeitorDeFolha::linhas((string) $this->argument('ficheiro')) as $linha) {
+                    yield [preg_replace('/\D/', '', (string) ($linha['Processo'] ?? '')), LeitorDeFolha::data($linha['Inscrição'] ?? null)];
+                }
+            })()
+            : self::INSCRICOES;
+
+        foreach ($pares as [$processo, $dia]) {
+            $processo = (string) $processo;
             if ($processo === '' || $dia === null) {
                 continue;
             }
