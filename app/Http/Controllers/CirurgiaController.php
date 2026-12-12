@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlocoOperatorio;
 use App\Models\BlocoOperatorioCr;
 use App\Models\Internamento;
+use App\Models\Intervencao;
 use App\Models\IntervencaoDescricao;
 use App\Models\Utente;
 use App\Services\SincronizarOperados;
@@ -46,6 +47,40 @@ class CirurgiaController extends Controller
         'localizacao_anastemose_id' => 'localizacao_anastemoses',
         'confirmacao_anastemose_id' => 'confirmacao_anastemoses',
     ];
+
+    /** Lista de todas as intervenções realizadas (cirurgias do bloco operatório), com filtros. */
+    public function index(Request $request): Response
+    {
+        $q = trim((string) $request->query('q', ''));
+        $anos = BlocoOperatorio::query()->whereNotNull('data_de_inicio')->selectRaw('YEAR(data_de_inicio) as ano')->distinct()->orderByDesc('ano')->pluck('ano')->map(fn ($a) => (int) $a)->all();
+        $ano = in_array((int) $request->query('ano'), $anos, true) ? (int) $request->query('ano') : null;
+        $intervencoes = Intervencao::query()->orderBy('nome')->get(['id', 'nome'])->map(fn ($i) => ['id' => $i->id, 'nome' => trim($i->nome)])->values()->all();
+        $intervencao = in_array((int) $request->query('intervencao'), array_column($intervencoes, 'id'), true) ? (int) $request->query('intervencao') : null;
+
+        $lista = BlocoOperatorio::query()
+            ->with(['intervencoes:id,nome,abrev', 'internamento.utente:id,nome,numero_processo'])
+            ->when($ano, fn ($query, $a) => $query->whereYear('data_de_inicio', $a))
+            ->when($intervencao, fn ($query, $i) => $query->whereHas('intervencoes', fn ($r) => $r->where('intervencaos.id', $i)))
+            ->when($q !== '', fn ($query) => $query->whereHas('internamento.utente', fn ($u) => $u->pesquisar($q)))
+            ->orderByDesc('data_de_inicio')->orderByDesc('id')
+            ->paginate(25)
+            ->withQueryString()
+            ->through(fn (BlocoOperatorio $c) => [
+                'id' => $c->id,
+                'data' => $c->data_de_inicio?->format('Y-m-d'),
+                'utente' => ['id' => $c->internamento?->utente?->id, 'nome' => $c->internamento?->utente?->nome, 'numero_processo' => $c->internamento?->utente?->numero_processo],
+                'tipo' => Dominios::tabela('tipo_de_cirurgias', $c->tipo_de_cirurgia_id),
+                'abordagem' => Dominios::tabela('tipo_de_abordagems', $c->tipo_de_abordagem_id),
+                'intervencoes' => $c->intervencoes->map(fn ($i) => trim($i->abrev ?: $i->nome))->values(),
+            ]);
+
+        return Inertia::render('cirurgias/realizadas', [
+            'lista' => $lista,
+            'filtros' => ['q' => $q, 'ano' => $ano, 'intervencao' => $intervencao],
+            'anos' => $anos,
+            'intervencoes' => $intervencoes,
+        ]);
+    }
 
     /** Lista de todas as cirurgias de um utente. */
     public function porUtente(Request $request, Utente $utente): Response

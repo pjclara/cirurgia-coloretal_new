@@ -55,6 +55,7 @@ export function AppSidebar() {
                       items: [
                           { title: 'Quadro', url: '/quadro', icon: LayoutGrid },
                           { title: 'O que me falta fazer', url: '/pendentes', icon: ListTodo },
+                          { title: 'Intervenções realizadas', url: '/cirurgias', icon: Scissors },
                       ],
                   },
               ]
