@@ -25,7 +25,7 @@ class MarcarEsperaProposta extends Command
 
         $inscricoes = ListaDeEspera::query()
             ->where('estado_lista_espera', ListaDeEspera::ESTADO_AGENDADO)
-            ->whereDoesntHave('agendamentos', fn ($q) => $q->whereRaw($estadoDoAgendamento.' is null or '.$estadoDoAgendamento.' <> ?', [ListaDeEspera::ESTADO_CANCELADO]))
+            ->whereDoesntHave('agendamentos', fn ($q) => $q->whereRaw('('.$estadoDoAgendamento.' is null or '.$estadoDoAgendamento.' <> ?)', [ListaDeEspera::ESTADO_CANCELADO]))
             ->with('utente:id,numero_processo')
             ->orderBy('id')
             ->get();
