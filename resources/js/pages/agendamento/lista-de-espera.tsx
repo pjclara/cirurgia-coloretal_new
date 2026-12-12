@@ -48,6 +48,11 @@ export default function ListaDeEspera({ lista, filtros, anos, responsaveis, prio
     const { permissoes } = usePage<PropsPartilhadas>().props.clinico;
     const urlAtual = usePage().url;
     const [q, setQ] = useState(filtros.q);
+    /** Cancela a inscrição sem abrir a janela; volta a esta lista com os mesmos filtros. */
+    const cancelar = (l: Linha) => {
+        if (window.confirm(`Cancelar a inscrição de ${l.utente.nome ?? 'este utente'} em lista de espera?`))
+            router.post(`/agendamento/lista-de-espera/${l.id}/cancelar`, { origem: 'lista', retorno: urlAtual }, { preserveScroll: true });
+    };
     const filtrar = (novos: Record<string, unknown>) =>
         router.get(
             '/agendamento/lista-de-espera',
@@ -205,6 +210,15 @@ export default function ListaDeEspera({ lista, filtros, anos, responsaveis, prio
                                     <Link href={`/agendamento/lista-de-espera/${l.id}?origem=lista&retorno=${encodeURIComponent(urlAtual)}`} className="text-slate-600 hover:underline">
                                         Abrir
                                     </Link>
+                                    {permissoes.includes('update agendamento') && l.estado !== 4 && l.estado !== 5 && !l.agendamento && (
+                                        <button
+                                            type="button"
+                                            onClick={() => cancelar(l)}
+                                            className="font-medium text-red-700 hover:underline focus-visible:outline-2 focus-visible:outline-red-700"
+                                        >
+                                            Cancelar
+                                        </button>
+                                    )}
                                 </td>
                             </tr>
                         ))}

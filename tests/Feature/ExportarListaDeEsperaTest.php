@@ -22,3 +22,14 @@ test('exporta para Excel só as inscrições proposto e pendente', function () {
     expect($nomes)->toContain('Ana Pendente', 'Rui Proposto')->not->toContain('Eva Operada');
     expect(collect($linhas)->firstWhere('Nome', 'Rui Proposto')['Estado'])->toBe('Proposto');
 });
+
+test('cancelar uma inscrição a partir da lista volta à lista com os mesmos filtros', function () {
+    $utilizador = utilizadorClinico();
+    $espera = novaEspera(novoUtente(), $utilizador);
+
+    $this->actingAs($utilizador)
+        ->post("/agendamento/lista-de-espera/{$espera->id}/cancelar", ['origem' => 'lista', 'retorno' => '/agendamento/lista-de-espera?estado=abertas&page=2'])
+        ->assertRedirect('/agendamento/lista-de-espera?estado=abertas&page=2');
+
+    expect((int) $espera->fresh()->estado_lista_espera)->toBe(ListaDeEspera::ESTADO_CANCELADO);
+});
