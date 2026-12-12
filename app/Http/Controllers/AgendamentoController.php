@@ -120,8 +120,8 @@ class AgendamentoController extends Controller
         $total = (clone $consulta)->count();
         $itens = $consulta
             ->with(['utente:id,nome,numero_processo', 'utente.referenciacoesAtivas', 'intervencoes:id,nome,abrev', 'responsavel:id,name,abrev'])
-            ->orderByRaw('CASE prioridade_id WHEN 2 THEN 0 WHEN 3 THEN 1 WHEN 1 THEN 2 ELSE 3 END')
             ->orderBy('data_de_lista')
+            ->orderBy('id')
             ->limit(60)->get()
             ->map(fn (ListaDeEspera $e) => [
                 'id' => $e->id,
@@ -240,8 +240,8 @@ class AgendamentoController extends Controller
             ->when($responsavel > 0, fn ($query) => $query->where('responsavel_id', $responsavel))
             ->when($ano > 0, fn ($query) => $query->whereYear('data_de_lista', $ano))
             ->when($q !== '', fn ($query) => $query->whereHas('utente', fn ($u) => $u->pesquisar($q)))
-            ->orderByRaw('CASE prioridade_id WHEN 2 THEN 0 WHEN 3 THEN 1 WHEN 1 THEN 2 ELSE 3 END')
             ->orderBy('data_de_lista')
+            ->orderBy('id')
             ->get();
 
         $linhas = $inscricoes->map(fn (ListaDeEspera $e) => [
@@ -292,8 +292,8 @@ class AgendamentoController extends Controller
             ->when($responsavel, fn ($query, $r) => $query->where('responsavel_id', $r))
             ->when($ano, fn ($query, $a) => $query->whereYear('data_de_lista', $a))
             ->when($q !== '', fn ($query) => $query->whereHas('utente', fn ($u) => $u->pesquisar($q)))
-            ->orderByRaw('CASE prioridade_id WHEN 2 THEN 0 WHEN 3 THEN 1 WHEN 1 THEN 2 ELSE 3 END')
             ->orderBy('data_de_lista')
+            ->orderBy('id')
             ->paginate(25)
             ->withQueryString()
             ->through(function (ListaDeEspera $e) {

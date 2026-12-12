@@ -3,90 +3,90 @@
     "file": "assets/agendamento-CTo8UA-e.js",
     "name": "agendamento"
   },
-  "_alteracoes-Bdgria3q.js": {
-    "file": "assets/alteracoes-Bdgria3q.js",
+  "_alteracoes-DHEFNsc1.js": {
+    "file": "assets/alteracoes-DHEFNsc1.js",
     "name": "alteracoes",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_app-layout-CEhlzvvh.js": {
-    "file": "assets/app-layout-CEhlzvvh.js",
+  "_app-layout-gmQTFBa9.js": {
+    "file": "assets/app-layout-gmQTFBa9.js",
     "name": "app-layout",
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
-  "_app-logo-icon-BPN52mu4.js": {
-    "file": "assets/app-logo-icon-BPN52mu4.js",
+  "_app-logo-icon-QDcOSvS4.js": {
+    "file": "assets/app-logo-icon-QDcOSvS4.js",
     "name": "app-logo-icon",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_auth-layout-BeVXpV2w.js": {
-    "file": "assets/auth-layout-BeVXpV2w.js",
+  "_auth-layout-BUAI9oEW.js": {
+    "file": "assets/auth-layout-BUAI9oEW.js",
     "name": "auth-layout",
     "imports": [
-      "_versao-da-app-Br4P-CfT.js",
+      "_versao-da-app-DY8z-Ch2.js",
       "resources/js/app.tsx",
-      "_app-logo-icon-BPN52mu4.js"
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
-  "_bloco-morbilidade-CswlvwEJ.js": {
-    "file": "assets/bloco-morbilidade-CswlvwEJ.js",
+  "_bloco-morbilidade-CKn7b3up.js": {
+    "file": "assets/bloco-morbilidade-CKn7b3up.js",
     "name": "bloco-morbilidade",
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js",
-      "_escolha-multipla-C947SlEA.js"
+      "_campos-i0settRv.js",
+      "_escolha-multipla-Dpqswey4.js"
     ]
   },
-  "_caixa-pesquisa-D-sq_O3s.js": {
-    "file": "assets/caixa-pesquisa-D-sq_O3s.js",
+  "_caixa-pesquisa-DiDgvE5L.js": {
+    "file": "assets/caixa-pesquisa-DiDgvE5L.js",
     "name": "caixa-pesquisa",
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js"
+      "_campos-i0settRv.js"
     ]
   },
-  "_campos-xhiRM9DP.js": {
-    "file": "assets/campos-xhiRM9DP.js",
+  "_campos-i0settRv.js": {
+    "file": "assets/campos-i0settRv.js",
     "name": "campos",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_clinico-layout-D0LHvI6c.js": {
-    "file": "assets/clinico-layout-D0LHvI6c.js",
+  "_clinico-layout-BGNoNrEO.js": {
+    "file": "assets/clinico-layout-BGNoNrEO.js",
     "name": "clinico-layout",
     "imports": [
       "resources/js/app.tsx",
-      "_app-layout-CEhlzvvh.js"
+      "_app-layout-gmQTFBa9.js"
     ]
   },
-  "_dialog-GgVQGQJn.js": {
-    "file": "assets/dialog-GgVQGQJn.js",
+  "_dialog-DIB6CjON.js": {
+    "file": "assets/dialog-DIB6CjON.js",
     "name": "dialog",
     "imports": [
       "resources/js/app.tsx",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js"
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js"
     ]
   },
-  "_escolha-multipla-C947SlEA.js": {
-    "file": "assets/escolha-multipla-C947SlEA.js",
+  "_escolha-multipla-Dpqswey4.js": {
+    "file": "assets/escolha-multipla-Dpqswey4.js",
     "name": "escolha-multipla",
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js"
+      "_campos-i0settRv.js"
     ]
   },
-  "_filtro-trimestres-CkA28ALt.js": {
-    "file": "assets/filtro-trimestres-CkA28ALt.js",
+  "_filtro-trimestres-CsvhqXno.js": {
+    "file": "assets/filtro-trimestres-CsvhqXno.js",
     "name": "filtro-trimestres",
     "imports": [
       "resources/js/app.tsx"
@@ -96,22 +96,22 @@
     "file": "assets/formato-COiOmzuT.js",
     "name": "formato"
   },
-  "_formulario-BXSvQXRv.js": {
-    "file": "assets/formulario-BXSvQXRv.js",
+  "_formulario-Bv1Hi_dg.js": {
+    "file": "assets/formulario-Bv1Hi_dg.js",
     "name": "formulario",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
-      "_alteracoes-Bdgria3q.js",
+      "_dialog-DIB6CjON.js",
+      "_alteracoes-DHEFNsc1.js",
       "_formato-COiOmzuT.js",
-      "_pesquisa-utente-BImi-xwX.js",
+      "_pesquisa-utente-BQeoW3SU.js",
       "_rotas-D36mG4NR.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
-      "_campos-xhiRM9DP.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
+      "_bloco-morbilidade-CKn7b3up.js",
+      "_campos-i0settRv.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
       "resources/js/pages/utentes/formulario.tsx"
     ],
     "css": [
@@ -122,115 +122,115 @@
     "file": "assets/formulario-DqaMklua.css",
     "src": "_formulario-DqaMklua.css"
   },
-  "_graficos-DOEvnwlX.js": {
-    "file": "assets/graficos-DOEvnwlX.js",
+  "_graficos-C5qTQVBl.js": {
+    "file": "assets/graficos-C5qTQVBl.js",
     "name": "graficos",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_input-B0NJ0cey.js": {
-    "file": "assets/input-B0NJ0cey.js",
+  "_input-DJ3y0aJ-.js": {
+    "file": "assets/input-DJ3y0aJ-.js",
     "name": "input",
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js"
+      "_versao-da-app-DY8z-Ch2.js"
     ]
   },
-  "_label-D8Gttw_I.js": {
-    "file": "assets/label-D8Gttw_I.js",
+  "_label-qXvJyYhq.js": {
+    "file": "assets/label-qXvJyYhq.js",
     "name": "label",
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js"
     ]
   },
-  "_layout-Do2JccWu.js": {
-    "file": "assets/layout-Do2JccWu.js",
+  "_layout-D6GsvT1O.js": {
+    "file": "assets/layout-D6GsvT1O.js",
     "name": "layout",
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_app-layout-CEhlzvvh.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_app-layout-gmQTFBa9.js"
     ]
   },
-  "_modal-cirurgia-BcGe5WfD.js": {
-    "file": "assets/modal-cirurgia-BcGe5WfD.js",
+  "_modal-cirurgia-BQXuqijH.js": {
+    "file": "assets/modal-cirurgia-BQXuqijH.js",
     "name": "modal-cirurgia",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "_formato-COiOmzuT.js",
       "resources/js/pages/cirurgias/formulario.tsx",
-      "_numero-processo-B2vd2ApM.js"
+      "_numero-processo-D8Ah64SJ.js"
     ]
   },
-  "_modal-internamento-BhFghCKk.js": {
-    "file": "assets/modal-internamento-BhFghCKk.js",
+  "_modal-internamento-Da2LIeuB.js": {
+    "file": "assets/modal-internamento-Da2LIeuB.js",
     "name": "modal-internamento",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
-      "_formulario-BXSvQXRv.js"
+      "_dialog-DIB6CjON.js",
+      "_formulario-Bv1Hi_dg.js"
     ]
   },
-  "_modal-seguimento-BbnCUBcG.js": {
-    "file": "assets/modal-seguimento-BbnCUBcG.js",
+  "_modal-seguimento-BZUrtWiU.js": {
+    "file": "assets/modal-seguimento-BZUrtWiU.js",
     "name": "modal-seguimento",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "_formato-COiOmzuT.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js"
+      "_bloco-morbilidade-CKn7b3up.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js"
     ]
   },
-  "_modal-utente-IyyNljRV.js": {
-    "file": "assets/modal-utente-IyyNljRV.js",
+  "_modal-utente-C5uwUM-9.js": {
+    "file": "assets/modal-utente-C5uwUM-9.js",
     "name": "modal-utente",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "resources/js/pages/utentes/formulario.tsx"
     ]
   },
-  "_nova-inscricao-DO9jS7KH.js": {
-    "file": "assets/nova-inscricao-DO9jS7KH.js",
+  "_nova-inscricao-BtFAaz7w.js": {
+    "file": "assets/nova-inscricao-BtFAaz7w.js",
     "name": "nova-inscricao",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "_agendamento-CTo8UA-e.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
       "_formato-COiOmzuT.js",
-      "_escolha-multipla-C947SlEA.js"
+      "_escolha-multipla-Dpqswey4.js"
     ]
   },
-  "_numero-processo-B2vd2ApM.js": {
-    "file": "assets/numero-processo-B2vd2ApM.js",
+  "_numero-processo-D8Ah64SJ.js": {
+    "file": "assets/numero-processo-D8Ah64SJ.js",
     "name": "numero-processo",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_paginacao-D1u3hMEk.js": {
-    "file": "assets/paginacao-D1u3hMEk.js",
+  "_paginacao-BXvOHweY.js": {
+    "file": "assets/paginacao-BXvOHweY.js",
     "name": "paginacao",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_pesquisa-utente-BImi-xwX.js": {
-    "file": "assets/pesquisa-utente-BImi-xwX.js",
+  "_pesquisa-utente-BQeoW3SU.js": {
+    "file": "assets/pesquisa-utente-BQeoW3SU.js",
     "name": "pesquisa-utente",
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js",
-      "_sinalizar-centro-CP4ep5tL.js",
+      "_campos-i0settRv.js",
+      "_sinalizar-centro-CLAFzdKo.js",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js"
     ]
@@ -239,34 +239,34 @@
     "file": "assets/rotas-D36mG4NR.js",
     "name": "rotas"
   },
-  "_sinalizar-centro-CP4ep5tL.js": {
-    "file": "assets/sinalizar-centro-CP4ep5tL.js",
+  "_sinalizar-centro-CLAFzdKo.js": {
+    "file": "assets/sinalizar-centro-CLAFzdKo.js",
     "name": "sinalizar-centro",
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "_formato-COiOmzuT.js",
-      "_campos-xhiRM9DP.js"
+      "_campos-i0settRv.js"
     ]
   },
-  "_transition--UFNlLNJ.js": {
-    "file": "assets/transition--UFNlLNJ.js",
+  "_transition-BtLj5AI6.js": {
+    "file": "assets/transition-BtLj5AI6.js",
     "name": "transition",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_util-DY7pY55G.js": {
-    "file": "assets/util-DY7pY55G.js",
+  "_util-DwALPjGq.js": {
+    "file": "assets/util-DwALPjGq.js",
     "name": "util",
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_graficos-DOEvnwlX.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_graficos-C5qTQVBl.js"
     ]
   },
-  "_versao-da-app-Br4P-CfT.js": {
-    "file": "assets/versao-da-app-Br4P-CfT.js",
+  "_versao-da-app-DY8z-Ch2.js": {
+    "file": "assets/versao-da-app-DY8z-Ch2.js",
     "name": "versao-da-app",
     "imports": [
       "resources/js/app.tsx"
@@ -278,7 +278,7 @@
     "isEntry": true
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-CFIB4mmh.js",
+    "file": "assets/app-D_Tr6noS.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -301,7 +301,7 @@
       "resources/js/pages/cirurgias/realizadas.tsx",
       "resources/js/pages/conta/password.tsx",
       "resources/js/pages/dashboard.tsx",
-      "_formulario-BXSvQXRv.js",
+      "_formulario-Bv1Hi_dg.js",
       "resources/js/pages/internamentos/index.tsx",
       "resources/js/pages/internamentos/seguimentos.tsx",
       "resources/js/pages/pendentes.tsx",
@@ -322,89 +322,89 @@
     ]
   },
   "resources/js/pages/admin/catalogo.tsx": {
-    "file": "assets/catalogo-DDT7Gj11.js",
+    "file": "assets/catalogo-Dn3o8T2F.js",
     "name": "catalogo",
     "src": "resources/js/pages/admin/catalogo.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_paginacao-D1u3hMEk.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_dialog-DIB6CjON.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_paginacao-BXvOHweY.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/admin/importar.tsx": {
-    "file": "assets/importar-DaCb-8va.js",
+    "file": "assets/importar-BBMVSLzk.js",
     "name": "importar",
     "src": "resources/js/pages/admin/importar.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/admin/perfis.tsx": {
-    "file": "assets/perfis-Dv9DxXUB.js",
+    "file": "assets/perfis-2f_3AiH6.js",
     "name": "perfis",
     "src": "resources/js/pages/admin/perfis.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/admin/utilizadores/formulario.tsx": {
-    "file": "assets/formulario-tAgAf-pc.js",
+    "file": "assets/formulario-CbN4ljs8.js",
     "name": "formulario",
     "src": "resources/js/pages/admin/utilizadores/formulario.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_campos-xhiRM9DP.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/admin/utilizadores/index.tsx": {
-    "file": "assets/index-BIPYqA4B.js",
+    "file": "assets/index-Cbz26hgo.js",
     "name": "index",
     "src": "resources/js/pages/admin/utilizadores/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
-      "_campos-xhiRM9DP.js",
-      "_clinico-layout-D0LHvI6c.js",
+      "_campos-i0settRv.js",
+      "_clinico-layout-BGNoNrEO.js",
       "resources/js/pages/admin/utilizadores/formulario.tsx",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/agendamento/agenda.tsx": {
-    "file": "assets/agenda-rSt8z2am.js",
+    "file": "assets/agenda-BQRa9aMb.js",
     "name": "agenda",
     "src": "resources/js/pages/agendamento/agenda.tsx",
     "isDynamicEntry": true,
@@ -412,26 +412,26 @@
       "resources/js/app.tsx",
       "_agendamento-CTo8UA-e.js",
       "_formato-COiOmzuT.js",
-      "_nova-inscricao-DO9jS7KH.js",
-      "_dialog-GgVQGQJn.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_modal-utente-IyyNljRV.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_sinalizar-centro-CP4ep5tL.js",
+      "_nova-inscricao-BtFAaz7w.js",
+      "_dialog-DIB6CjON.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_modal-utente-C5uwUM-9.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_sinalizar-centro-CLAFzdKo.js",
       "_rotas-D36mG4NR.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
       "resources/js/pages/utentes/formulario.tsx"
     ]
   },
   "resources/js/pages/agendamento/lista-de-espera.tsx": {
-    "file": "assets/lista-de-espera-CFzqsZfe.js",
+    "file": "assets/lista-de-espera-ZNDn_JHc.js",
     "name": "lista-de-espera",
     "src": "resources/js/pages/agendamento/lista-de-espera.tsx",
     "isDynamicEntry": true,
@@ -439,24 +439,24 @@
       "resources/js/app.tsx",
       "_agendamento-CTo8UA-e.js",
       "_formato-COiOmzuT.js",
-      "_nova-inscricao-DO9jS7KH.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_sinalizar-centro-CP4ep5tL.js",
+      "_nova-inscricao-BtFAaz7w.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_sinalizar-centro-CLAFzdKo.js",
       "_rotas-D36mG4NR.js",
-      "_escolha-multipla-C947SlEA.js"
+      "_escolha-multipla-Dpqswey4.js"
     ]
   },
   "resources/js/pages/agendamento/mapa.tsx": {
-    "file": "assets/mapa-BKnEpel_.js",
+    "file": "assets/mapa-Du3B7bdH.js",
     "name": "mapa",
     "src": "resources/js/pages/agendamento/mapa.tsx",
     "isDynamicEntry": true,
@@ -464,28 +464,28 @@
       "resources/js/app.tsx",
       "_agendamento-CTo8UA-e.js",
       "_formato-COiOmzuT.js",
-      "_numero-processo-B2vd2ApM.js"
+      "_numero-processo-D8Ah64SJ.js"
     ]
   },
   "resources/js/pages/analise/cancro-retal.tsx": {
-    "file": "assets/cancro-retal-B4TSwObZ.js",
+    "file": "assets/cancro-retal-D0hFQKsa.js",
     "name": "cancro-retal",
     "src": "resources/js/pages/analise/cancro-retal.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_util-DY7pY55G.js",
-      "_filtro-trimestres-CkA28ALt.js",
-      "_graficos-DOEvnwlX.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_app-layout-CEhlzvvh.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_util-DwALPjGq.js",
+      "_filtro-trimestres-CsvhqXno.js",
+      "_graficos-C5qTQVBl.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_app-layout-gmQTFBa9.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/analise/qualidade-dados.tsx": {
-    "file": "assets/qualidade-dados-DOQ5lzm8.js",
+    "file": "assets/qualidade-dados-BYKWd7J8.js",
     "name": "qualidade-dados",
     "src": "resources/js/pages/analise/qualidade-dados.tsx",
     "isDynamicEntry": true,
@@ -493,155 +493,155 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_filtro-trimestres-CkA28ALt.js",
-      "_graficos-DOEvnwlX.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_modal-internamento-BhFghCKk.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
-      "_formulario-BXSvQXRv.js",
-      "_alteracoes-Bdgria3q.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_campos-xhiRM9DP.js",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
-      "_escolha-multipla-C947SlEA.js",
+      "_filtro-trimestres-CsvhqXno.js",
+      "_graficos-C5qTQVBl.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_modal-internamento-Da2LIeuB.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
+      "_formulario-Bv1Hi_dg.js",
+      "_alteracoes-DHEFNsc1.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_campos-i0settRv.js",
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_bloco-morbilidade-CKn7b3up.js",
+      "_escolha-multipla-Dpqswey4.js",
       "resources/js/pages/utentes/formulario.tsx"
     ]
   },
   "resources/js/pages/auth/confirm-password.tsx": {
-    "file": "assets/confirm-password-CGxiN3WE.js",
+    "file": "assets/confirm-password-D4jJPnii.js",
     "name": "confirm-password",
     "src": "resources/js/pages/auth/confirm-password.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_label-D8Gttw_I.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_auth-layout-BeVXpV2w.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_label-qXvJyYhq.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_auth-layout-BUAI9oEW.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/auth/login.tsx": {
-    "file": "assets/login-CBhkBo0S.js",
+    "file": "assets/login-BpXdfLhm.js",
     "name": "login",
     "src": "resources/js/pages/auth/login.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_label-D8Gttw_I.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_auth-layout-BeVXpV2w.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_label-qXvJyYhq.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_auth-layout-BUAI9oEW.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/auth/verify-email.tsx": {
-    "file": "assets/verify-email-C8o2MK57.js",
+    "file": "assets/verify-email-eYIzsMo_.js",
     "name": "verify-email",
     "src": "resources/js/pages/auth/verify-email.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_auth-layout-BeVXpV2w.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_auth-layout-BUAI9oEW.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/cirurgias/formulario.tsx": {
-    "file": "assets/formulario-Cfb8IIfy.js",
+    "file": "assets/formulario-C_rcR5_h.js",
     "name": "formulario",
     "src": "resources/js/pages/cirurgias/formulario.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_alteracoes-Bdgria3q.js",
+      "_alteracoes-DHEFNsc1.js",
       "_formato-COiOmzuT.js",
-      "_campos-xhiRM9DP.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/cirurgias/lista.tsx": {
-    "file": "assets/lista-vbYCKK9E.js",
+    "file": "assets/lista-9tsZi3F4.js",
     "name": "lista",
     "src": "resources/js/pages/cirurgias/lista.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/cirurgias/realizadas.tsx": {
-    "file": "assets/realizadas-zNCow5I6.js",
+    "file": "assets/realizadas-eOujrzGa.js",
     "name": "realizadas",
     "src": "resources/js/pages/cirurgias/realizadas.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/conta/password.tsx": {
-    "file": "assets/password-Bl6bSgH4.js",
+    "file": "assets/password-ADysVMcF.js",
     "name": "password",
     "src": "resources/js/pages/conta/password.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_rotas-D36mG4NR.js",
-      "_campos-xhiRM9DP.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/dashboard.tsx": {
-    "file": "assets/dashboard-D6VS3TFW.js",
+    "file": "assets/dashboard-CAsu6nyY.js",
     "name": "dashboard",
     "src": "resources/js/pages/dashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_util-DY7pY55G.js",
-      "_filtro-trimestres-CkA28ALt.js",
-      "_graficos-DOEvnwlX.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_app-layout-CEhlzvvh.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_util-DwALPjGq.js",
+      "_filtro-trimestres-CsvhqXno.js",
+      "_graficos-C5qTQVBl.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_app-layout-gmQTFBa9.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/internamentos/index.tsx": {
-    "file": "assets/index-BAtuCiDL.js",
+    "file": "assets/index-GoAzphFV.js",
     "name": "index",
     "src": "resources/js/pages/internamentos/index.tsx",
     "isDynamicEntry": true,
@@ -649,30 +649,30 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_modal-cirurgia-BcGe5WfD.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_paginacao-D1u3hMEk.js",
-      "_modal-internamento-BhFghCKk.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
+      "_modal-cirurgia-BQXuqijH.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_paginacao-BXvOHweY.js",
+      "_modal-internamento-Da2LIeuB.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
       "resources/js/pages/cirurgias/formulario.tsx",
-      "_alteracoes-Bdgria3q.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_formulario-BXSvQXRv.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
+      "_alteracoes-DHEFNsc1.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_formulario-Bv1Hi_dg.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_bloco-morbilidade-CKn7b3up.js",
       "resources/js/pages/utentes/formulario.tsx"
     ]
   },
   "resources/js/pages/internamentos/seguimentos.tsx": {
-    "file": "assets/seguimentos-qLlZMo7E.js",
+    "file": "assets/seguimentos-NUksdsdU.js",
     "name": "seguimentos",
     "src": "resources/js/pages/internamentos/seguimentos.tsx",
     "isDynamicEntry": true,
@@ -680,56 +680,56 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_filtro-trimestres-CkA28ALt.js",
-      "_modal-cirurgia-BcGe5WfD.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_paginacao-D1u3hMEk.js",
-      "_modal-internamento-BhFghCKk.js",
-      "_modal-seguimento-BbnCUBcG.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
+      "_filtro-trimestres-CsvhqXno.js",
+      "_modal-cirurgia-BQXuqijH.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_paginacao-BXvOHweY.js",
+      "_modal-internamento-Da2LIeuB.js",
+      "_modal-seguimento-BZUrtWiU.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
       "resources/js/pages/cirurgias/formulario.tsx",
-      "_alteracoes-Bdgria3q.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_formulario-BXSvQXRv.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
+      "_alteracoes-DHEFNsc1.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_formulario-Bv1Hi_dg.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_bloco-morbilidade-CKn7b3up.js",
       "resources/js/pages/utentes/formulario.tsx"
     ]
   },
   "resources/js/pages/pendentes.tsx": {
-    "file": "assets/pendentes-ChQGSfbI.js",
+    "file": "assets/pendentes-Cb8Wj_30.js",
     "name": "pendentes",
     "src": "resources/js/pages/pendentes.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
-      "_modal-cirurgia-BcGe5WfD.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_modal-seguimento-BbnCUBcG.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
+      "_modal-cirurgia-BQXuqijH.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_modal-seguimento-BZUrtWiU.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
       "resources/js/pages/cirurgias/formulario.tsx",
-      "_alteracoes-Bdgria3q.js",
-      "_campos-xhiRM9DP.js",
-      "_escolha-multipla-C947SlEA.js",
-      "_bloco-morbilidade-CswlvwEJ.js"
+      "_alteracoes-DHEFNsc1.js",
+      "_campos-i0settRv.js",
+      "_escolha-multipla-Dpqswey4.js",
+      "_bloco-morbilidade-CKn7b3up.js"
     ]
   },
   "resources/js/pages/quadro/imprimir.tsx": {
-    "file": "assets/imprimir-BK_Fk936.js",
+    "file": "assets/imprimir-BPgR0NRf.js",
     "name": "imprimir",
     "src": "resources/js/pages/quadro/imprimir.tsx",
     "isDynamicEntry": true,
@@ -739,130 +739,130 @@
     ]
   },
   "resources/js/pages/quadro/index.tsx": {
-    "file": "assets/index-B46yrUth.js",
+    "file": "assets/index-6UJ8P0Qt.js",
     "name": "index",
     "src": "resources/js/pages/quadro/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_formulario-BXSvQXRv.js",
+      "_formulario-Bv1Hi_dg.js",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_modal-cirurgia-BcGe5WfD.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_modal-internamento-BhFghCKk.js",
-      "_modal-utente-IyyNljRV.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_dialog-GgVQGQJn.js",
-      "_alteracoes-Bdgria3q.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
-      "_escolha-multipla-C947SlEA.js",
+      "_modal-cirurgia-BQXuqijH.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_modal-internamento-Da2LIeuB.js",
+      "_modal-utente-C5uwUM-9.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_dialog-DIB6CjON.js",
+      "_alteracoes-DHEFNsc1.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_bloco-morbilidade-CKn7b3up.js",
+      "_escolha-multipla-Dpqswey4.js",
       "resources/js/pages/utentes/formulario.tsx",
       "resources/js/pages/cirurgias/formulario.tsx",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/referenciacao/analise.tsx": {
-    "file": "assets/analise-DkijdxXC.js",
+    "file": "assets/analise-Dr_tnOvX.js",
     "name": "analise",
     "src": "resources/js/pages/referenciacao/analise.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_util-DY7pY55G.js",
-      "_filtro-trimestres-CkA28ALt.js",
-      "_graficos-DOEvnwlX.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_app-layout-CEhlzvvh.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_util-DwALPjGq.js",
+      "_filtro-trimestres-CsvhqXno.js",
+      "_graficos-C5qTQVBl.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_app-layout-gmQTFBa9.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/referenciacao/index.tsx": {
-    "file": "assets/index-CAtEfR1D.js",
+    "file": "assets/index-BbnMO9S6.js",
     "name": "index",
     "src": "resources/js/pages/referenciacao/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_dialog-GgVQGQJn.js",
+      "_dialog-DIB6CjON.js",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_paginacao-D1u3hMEk.js",
-      "_pesquisa-utente-BImi-xwX.js",
-      "_modal-internamento-BhFghCKk.js",
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_paginacao-BXvOHweY.js",
+      "_pesquisa-utente-BQeoW3SU.js",
+      "_modal-internamento-Da2LIeuB.js",
       "resources/js/pages/utentes/formulario.tsx",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_modal-utente-IyyNljRV.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js",
-      "_formulario-BXSvQXRv.js",
-      "_alteracoes-Bdgria3q.js",
-      "_bloco-morbilidade-CswlvwEJ.js",
-      "_escolha-multipla-C947SlEA.js"
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_modal-utente-C5uwUM-9.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js",
+      "_formulario-Bv1Hi_dg.js",
+      "_alteracoes-DHEFNsc1.js",
+      "_bloco-morbilidade-CKn7b3up.js",
+      "_escolha-multipla-Dpqswey4.js"
     ]
   },
   "resources/js/pages/settings/appearance.tsx": {
-    "file": "assets/appearance-Dztb2Q0m.js",
+    "file": "assets/appearance-DwzLfcKx.js",
     "name": "appearance",
     "src": "resources/js/pages/settings/appearance.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_versao-da-app-Br4P-CfT.js",
-      "_layout-Do2JccWu.js",
-      "_app-layout-CEhlzvvh.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_versao-da-app-DY8z-Ch2.js",
+      "_layout-D6GsvT1O.js",
+      "_app-layout-gmQTFBa9.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/settings/password.tsx": {
-    "file": "assets/password-B33JZzmz.js",
+    "file": "assets/password-CKWmdwFd.js",
     "name": "password",
     "src": "resources/js/pages/settings/password.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_label-D8Gttw_I.js",
-      "_app-layout-CEhlzvvh.js",
-      "_layout-Do2JccWu.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_transition--UFNlLNJ.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_label-qXvJyYhq.js",
+      "_app-layout-gmQTFBa9.js",
+      "_layout-D6GsvT1O.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_transition-BtLj5AI6.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/settings/profile.tsx": {
-    "file": "assets/profile-COuYp3Sb.js",
+    "file": "assets/profile-BD7yt25H.js",
     "name": "profile",
     "src": "resources/js/pages/settings/profile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_layout-Do2JccWu.js",
-      "_label-D8Gttw_I.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-layout-CEhlzvvh.js",
-      "_transition--UFNlLNJ.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_layout-D6GsvT1O.js",
+      "_label-qXvJyYhq.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-layout-gmQTFBa9.js",
+      "_transition-BtLj5AI6.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/utentes/ficha.tsx": {
-    "file": "assets/ficha-H41tEtje.js",
+    "file": "assets/ficha-C94mLrPu.js",
     "name": "ficha",
     "src": "resources/js/pages/utentes/ficha.tsx",
     "isDynamicEntry": true,
@@ -870,19 +870,19 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_sinalizar-centro-CP4ep5tL.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_dialog-GgVQGQJn.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_sinalizar-centro-CLAFzdKo.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_dialog-DIB6CjON.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/utentes/formulario.tsx": {
-    "file": "assets/formulario-GQMj_PLy.js",
+    "file": "assets/formulario-BtIkaVa4.js",
     "name": "formulario",
     "src": "resources/js/pages/utentes/formulario.tsx",
     "isDynamicEntry": true,
@@ -890,16 +890,16 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_campos-xhiRM9DP.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_campos-i0settRv.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/utentes/index.tsx": {
-    "file": "assets/index-Bnt6911v.js",
+    "file": "assets/index-B8ez9Iea.js",
     "name": "index",
     "src": "resources/js/pages/utentes/index.tsx",
     "isDynamicEntry": true,
@@ -907,25 +907,25 @@
       "resources/js/app.tsx",
       "_formato-COiOmzuT.js",
       "_rotas-D36mG4NR.js",
-      "_caixa-pesquisa-D-sq_O3s.js",
-      "_campos-xhiRM9DP.js",
-      "_numero-processo-B2vd2ApM.js",
-      "_paginacao-D1u3hMEk.js",
-      "_clinico-layout-D0LHvI6c.js",
-      "_app-layout-CEhlzvvh.js",
-      "_versao-da-app-Br4P-CfT.js",
-      "_input-B0NJ0cey.js",
-      "_app-logo-icon-BPN52mu4.js"
+      "_caixa-pesquisa-DiDgvE5L.js",
+      "_campos-i0settRv.js",
+      "_numero-processo-D8Ah64SJ.js",
+      "_paginacao-BXvOHweY.js",
+      "_clinico-layout-BGNoNrEO.js",
+      "_app-layout-gmQTFBa9.js",
+      "_versao-da-app-DY8z-Ch2.js",
+      "_input-DJ3y0aJ-.js",
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   },
   "resources/js/pages/welcome.tsx": {
-    "file": "assets/welcome-A12oYavs.js",
+    "file": "assets/welcome-C5styS5e.js",
     "name": "welcome",
     "src": "resources/js/pages/welcome.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_app-logo-icon-BPN52mu4.js"
+      "_app-logo-icon-QDcOSvS4.js"
     ]
   }
 }

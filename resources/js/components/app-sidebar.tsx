@@ -55,25 +55,29 @@ export function AppSidebar() {
                       items: [
                           { title: 'Quadro', url: '/quadro', icon: LayoutGrid },
                           { title: 'O que me falta fazer', url: '/pendentes', icon: ListTodo },
-                          { title: 'Intervenções realizadas', url: '/cirurgias', icon: Scissors },
                       ],
                   },
               ]
             : []),
-        ...(pode('show agendamento')
+        ...(pode('show agendamento') || verInternamentos
             ? [
                   {
                       title: 'Bloco operatório',
                       items: [
-                          {
-                              title: 'Agendamento',
-                              url: '/agendamento',
-                              icon: CalendarDays,
-                              filhos: [
-                                  { title: 'Lista de espera', url: '/agendamento/lista-de-espera', icon: ClipboardList },
-                                  { title: 'Mapa operatório', url: '/agendamento/mapa', icon: Map, novoSeparador: true },
-                              ],
-                          },
+                          ...(pode('show agendamento')
+                              ? [
+                                    {
+                                        title: 'Agendamento',
+                                        url: '/agendamento',
+                                        icon: CalendarDays,
+                                        filhos: [
+                                            { title: 'Lista de espera', url: '/agendamento/lista-de-espera', icon: ClipboardList },
+                                            { title: 'Mapa operatório', url: '/agendamento/mapa', icon: Map, novoSeparador: true },
+                                        ],
+                                    },
+                                ]
+                              : []),
+                          ...(verInternamentos ? [{ title: 'Intervenções realizadas', url: '/cirurgias', icon: Scissors }] : []),
                       ],
                   },
               ]
