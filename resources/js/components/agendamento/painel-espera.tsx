@@ -1,5 +1,6 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import type { PropsPartilhadas } from '../../clinico/tipos';
 import { PRIORIDADE } from '../../clinico/agendamento';
 import { diasEntre, formatarData } from '../../clinico/formato';
 import { CaixaPesquisa } from '../clinico/caixa-pesquisa';
@@ -39,6 +40,9 @@ export function PainelEspera({
     /** Parâmetros actuais do calendário (vista, semana, cancelados), para os manter ao filtrar. */
     parametros: Record<string, string | boolean>;
 }) {
+    const { permissoes } = usePage<PropsPartilhadas>().props.clinico;
+    const urlAtual = usePage().url;
+    const podeEditar = permissoes.includes('update agendamento');
     const [termo, setTermo] = useState(espera.q);
     const ir = (extra: Record<string, string>) =>
         router.get('/agendamento', { ...parametros, ...extra }, { preserveScroll: true, preserveState: true });
@@ -136,14 +140,25 @@ export function PainelEspera({
                                     <span title={e.data ? `Inscrito a ${formatarData(e.data)}` : undefined}>
                                         {e.responsavel ?? 'Sem responsável'}
                                     </span>
-                                    {podeAgendar && (
-                                        <Link
-                                            href={`/agendamento/lista-de-espera/${e.id}/agendar`}
-                                            className="font-medium text-[#7d1830] hover:underline"
-                                        >
-                                            Agendar…
-                                        </Link>
-                                    )}
+                                    <span className="flex items-center gap-3">
+                                        {podeEditar && (
+                                            <Link
+                                                href={`/agendamento/lista-de-espera/${e.id}?origem=agenda&retorno=${encodeURIComponent(urlAtual)}`}
+                                                preserveScroll
+                                                className="font-medium text-slate-700 hover:underline"
+                                            >
+                                                Editar
+                                            </Link>
+                                        )}
+                                        {podeAgendar && (
+                                            <Link
+                                                href={`/agendamento/lista-de-espera/${e.id}/agendar`}
+                                                className="font-medium text-[#7d1830] hover:underline"
+                                            >
+                                                Agendar…
+                                            </Link>
+                                        )}
+                                    </span>
                                 </p>
                             </li>
                         );
