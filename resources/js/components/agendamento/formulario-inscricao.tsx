@@ -42,9 +42,11 @@ export type PropsInscricao = {
     hoje: string;
     estados: Opcao[];
     /** Aberta por cima da agenda: ao gravar ou cancelar volta a ela (ao endereço `retorno`). */
-    origem?: 'agenda' | null;
+    origem?: 'agenda' | 'lista' | null;
     retorno?: string | null;
 };
+
+const PAGINA_DE_ORIGEM = { agenda: '/agendamento', lista: '/agendamento/lista-de-espera' } as const;
 
 type Props = PropsInscricao & { fechar: () => void };
 
@@ -76,7 +78,7 @@ export function FormularioInscricao({
 
     const guardar = (e: FormEvent) => {
         e.preventDefault();
-        if (origem === 'agenda') form.transform((atual) => ({ ...atual, origem, retorno: retorno ?? '/agendamento' }));
+        if (origem) form.transform((atual) => ({ ...atual, origem, retorno: retorno ?? PAGINA_DE_ORIGEM[origem] }));
         if (espera) form.put(`/agendamento/lista-de-espera/${espera.id}`, { preserveScroll: true });
         else form.post(`/agendamento/utentes/${utente.id}/inscrever`, { preserveScroll: true });
     };
@@ -88,7 +90,7 @@ export function FormularioInscricao({
         if (espera && window.confirm('Cancelar esta inscrição em lista de espera?'))
             router.post(
                 `/agendamento/lista-de-espera/${espera.id}/cancelar`,
-                origem === 'agenda' ? { origem, retorno: retorno ?? '/agendamento' } : {},
+                origem ? { origem, retorno: retorno ?? PAGINA_DE_ORIGEM[origem] } : {},
             );
     };
 

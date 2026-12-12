@@ -4,7 +4,7 @@ import { FormularioAgendar, type PropsAgendar } from './formulario-agendar';
 import { FormularioInscricao, type PropsInscricao } from './formulario-inscricao';
 
 /** `origem` e `retorno`: a janela abriu-se por cima da agenda (a partir de outra janela) e é para lá que se volta ao gravar. */
-type Contexto = { fechar_url: string; origem?: 'agenda' | null; retorno?: string | null };
+type Contexto = { fechar_url: string; origem?: 'agenda' | 'lista' | null; retorno?: string | null };
 export type Modal = ({ tipo: 'agendar' } & PropsAgendar & Contexto) | ({ tipo: 'inscricao' } & PropsInscricao & Contexto);
 
 /** Formulários de agendamento e inscrição em janela modal sobre a agenda / lista de espera. */

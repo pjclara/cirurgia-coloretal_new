@@ -301,6 +301,15 @@ class AgendamentoController extends Controller
      */
     private function inscricaoNaPagina(Request $request, array $modal): Response
     {
+        $retornoLista = $this->retornoDaLista($request);
+        if ($retornoLista !== null) {
+            // Veio da lista de espera: reabre-a com os mesmos filtros e página.
+            parse_str((string) parse_url($retornoLista, PHP_URL_QUERY), $filtros);
+            $request->query->add(array_diff_key($filtros, $request->query->all()));
+
+            return $this->montarLista($request, $modal + ['fechar_url' => $retornoLista, 'origem' => 'lista', 'retorno' => $retornoLista]);
+        }
+
         $retorno = $this->retornoDaAgenda($request);
         if ($retorno === null) {
             return $this->montarLista($request, $modal);
@@ -323,6 +332,23 @@ class AgendamentoController extends Controller
         return preg_match('#^/agendamento(\?[^\s]*)?$#', $retorno) ? $retorno : '/agendamento';
     }
 
+    /** Endereço da lista de espera (com filtros) de onde se abriu uma inscrição, ou null se não veio de lá. */
+    private function retornoDaLista(Request $request): ?string
+    {
+        if ($request->input('origem', $request->query('origem')) !== 'lista') {
+            return null;
+        }
+        $retorno = (string) $request->input('retorno', $request->query('retorno'));
+
+        return preg_match('#^/agendamento/lista-de-espera(\?[^\s]*)?$#', $retorno) ? $retorno : '/agendamento/lista-de-espera';
+    }
+
+    /** Para onde voltar depois de gravar ou cancelar uma inscrição: a agenda, a lista de espera (com filtros) ou, por omissão, a lista. */
+    private function retornoDaInscricao(Request $request): string
+    {
+        return $this->retornoDaAgenda($request) ?? $this->retornoDaLista($request) ?? '/agendamento/lista-de-espera';
+    }
+
     public function guardarInscricao(Request $request, Utente $utente): RedirectResponse
     {
         $dados = $this->validarInscricao($request);
@@ -338,9 +364,7 @@ class AgendamentoController extends Controller
         // Os diagnósticos CR da inscrição passam sozinhos para a referenciação e para os internamentos do utente.
         DiagnosticosCr::sincronizar($utente->id, 'lista');
 
-        return ($retorno = $this->retornoDaAgenda($request)) !== null
-            ? redirect($retorno)->with('sucesso', 'Utente inscrito em lista de espera.')
-            : redirect()->route('agendamento.espera')->with('sucesso', 'Utente inscrito em lista de espera.');
+        return redirect($this->retornoDaInscricao($request))->with('sucesso', 'Utente inscrito em lista de espera.');
     }
 
     public function atualizarInscricao(Request $request, ListaDeEspera $espera): RedirectResponse
@@ -356,9 +380,7 @@ class AgendamentoController extends Controller
         });
         DiagnosticosCr::sincronizar($espera->utente_id, 'lista');
 
-        return ($retorno = $this->retornoDaAgenda($request)) !== null
-            ? redirect($retorno)->with('sucesso', 'Inscrição atualizada.')
-            : redirect()->route('agendamento.espera')->with('sucesso', 'Inscrição atualizada.');
+        return redirect($this->retornoDaInscricao($request))->with('sucesso', 'Inscrição atualizada.');
     }
 
     public function cancelarInscricao(Request $request, ListaDeEspera $espera): RedirectResponse
@@ -372,9 +394,7 @@ class AgendamentoController extends Controller
 
         $espera->update(['estado_lista_espera' => ListaDeEspera::ESTADO_CANCELADO, 'cancelar_lista_espera' => ListaDeEspera::CANCELADA_DE_PROPOSITO]);
 
-        return ($retorno = $this->retornoDaAgenda($request)) !== null
-            ? redirect($retorno)->with('sucesso', 'Inscrição cancelada.')
-            : redirect()->route('agendamento.espera')->with('sucesso', 'Inscrição cancelada.');
+        return redirect($this->retornoDaInscricao($request))->with('sucesso', 'Inscrição cancelada.');
     }
 
     // ---- Agendamento: registo ----

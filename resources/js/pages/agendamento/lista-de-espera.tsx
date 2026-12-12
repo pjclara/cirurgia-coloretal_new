@@ -46,6 +46,7 @@ const ESTADOS = [
 
 export default function ListaDeEspera({ lista, filtros, anos, responsaveis, prioridades, estados, dataAlvo, modal }: Props) {
     const { permissoes } = usePage<PropsPartilhadas>().props.clinico;
+    const urlAtual = usePage().url;
     const [q, setQ] = useState(filtros.q);
     const filtrar = (novos: Record<string, unknown>) =>
         router.get(
@@ -189,7 +190,7 @@ export default function ListaDeEspera({ lista, filtros, anos, responsaveis, prio
                                             Agendar
                                         </Link>
                                     )}
-                                    <Link href={`/agendamento/lista-de-espera/${l.id}`} className="text-slate-600 hover:underline">
+                                    <Link href={`/agendamento/lista-de-espera/${l.id}?origem=lista&retorno=${encodeURIComponent(urlAtual)}`} className="text-slate-600 hover:underline">
                                         Abrir
                                     </Link>
                                 </td>
